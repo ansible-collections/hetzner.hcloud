@@ -32,7 +32,7 @@
       - result.hcloud_inference_token_info[0].inference_token_type == hcloud_inference_token_type_name
       - result.hcloud_inference_token_info[0].key_prefix is string
       - result.hcloud_inference_token_info[0].key is not defined
-      - result.hcloud_inference_token_info[0].cost_cap.net == "10.00"
+      - result.hcloud_inference_token_info[0].cost_cap.net == "1.00"
       - result.hcloud_inference_token_info[0].usage.net == "0.0000"
       - result.hcloud_inference_token_info[0].usage.gross == "0.0000"
       - result.hcloud_inference_token_info[0].created is string
