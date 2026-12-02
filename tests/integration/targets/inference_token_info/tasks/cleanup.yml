@@ -1,0 +1,5 @@
+---
+- name: Cleanup test_inference_token
+  hetzner.hcloud.inference_token:
+    name: "{{ hcloud_inference_token_name }}"
+    state: absent

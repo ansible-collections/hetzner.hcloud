@@ -35,3 +35,10 @@ def experimental_warning_function(product: str, maturity: str, url: str):
         module.warn(message)
 
     return fn
+
+
+inference_experimental_warning = experimental_warning_function(
+    "Support for the Inference API",
+    "experimental",
+    "https://github.com/ansible-collections/hetzner.hcloud/issues/903",
+)

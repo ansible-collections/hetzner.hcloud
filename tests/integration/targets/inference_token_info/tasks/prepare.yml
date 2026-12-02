@@ -1,0 +1,10 @@
+---
+- name: Create test_inference_token
+  hetzner.hcloud.inference_token:
+    name: "{{ hcloud_inference_token_name }}"
+    inference_token_type: "{{ hcloud_inference_token_type_name }}"
+    cost_cap:
+      net: "1.00"
+    labels:
+      key: value
+  register: test_inference_token

@@ -11,6 +11,10 @@ action_groups:
     - floating_ip
     - floating_ip_info
     - image_info
+    - inference_model_info
+    - inference_token
+    - inference_token_info
+    - inference_token_type_info
     - iso_info
     - load_balancer
     - load_balancer_info
@@ -66,6 +70,14 @@ plugin_routing:
       redirect: hetzner.hcloud.floating_ip
     hcloud_image_info:
       redirect: hetzner.hcloud.image_info
+    hcloud_inference_model_info:
+      redirect: hetzner.hcloud.inference_model_info
+    hcloud_inference_token:
+      redirect: hetzner.hcloud.inference_token
+    hcloud_inference_token_info:
+      redirect: hetzner.hcloud.inference_token_info
+    hcloud_inference_token_type_info:
+      redirect: hetzner.hcloud.inference_token_type_info
     hcloud_iso_info:
       redirect: hetzner.hcloud.iso_info
     hcloud_load_balancer_info:

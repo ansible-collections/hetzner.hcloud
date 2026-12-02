@@ -1,0 +1,165 @@
+# Copyright: (c) 2026, Hetzner Cloud GmbH <info@hetzner-cloud.de>
+# GNU General Public License v3.0+ (see COPYING or https://www.gnu.org/licenses/gpl-3.0.txt)
+---
+- name: Test missing required parameters
+  hetzner.hcloud.inference_token:
+    name: "{{ hcloud_inference_token_name }}"
+  ignore_errors: true
+  register: result
+- name: Verify missing required parameters
+  ansible.builtin.assert:
+    that:
+      - result is failed
+      - 'result.msg == "missing required arguments: inference_token_type"'
+
+- name: Test create with check mode
+  hetzner.hcloud.inference_token:
+    name: "{{ hcloud_inference_token_name }}"
+    inference_token_type: "{{ hcloud_inference_token_type_name }}"
+    cost_cap:
+      net: "1.00"
+    labels:
+      key: value
+  check_mode: true
+  register: result
+- name: Verify create with check mode
+  ansible.builtin.assert:
+    that:
+      - result is changed
+
+- name: Test create
+  hetzner.hcloud.inference_token:
+    name: "{{ hcloud_inference_token_name }}"
+    inference_token_type: "{{ hcloud_inference_token_type_name }}"
+    cost_cap:
+      net: "1.00"
+    labels:
+      key: value
+  register: result
+- name: Verify create
+  ansible.builtin.assert:
+    that:
+      - result is changed
+      - result.hcloud_inference_token.id is integer
+      - result.hcloud_inference_token.name == hcloud_inference_token_name
+      - result.hcloud_inference_token.inference_token_type == hcloud_inference_token_type_name
+      - result.hcloud_inference_token.labels.key == "value"
+      - result.hcloud_inference_token.cost_cap.net == "1.00"
+      - result.hcloud_inference_token.key is string
+      - result.hcloud_inference_token.key.startswith(result.hcloud_inference_token.key_prefix)
+      - result.hcloud_inference_token.usage.net == "0.0000"
+      - result.hcloud_inference_token.usage.gross == "0.0000"
+      - result.hcloud_inference_token.created is string
+
+- name: Test create idempotency
+  hetzner.hcloud.inference_token:
+    name: "{{ hcloud_inference_token_name }}"
+    inference_token_type: "{{ hcloud_inference_token_type_name }}"
+    cost_cap:
+      net: "1.00"
+    labels:
+      key: value
+  register: result
+- name: Verify create idempotency
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+      - result.hcloud_inference_token.key is not defined
+
+- name: Test update inference token type
+  hetzner.hcloud.inference_token:
+    name: "{{ hcloud_inference_token_name }}"
+    inference_token_type: "{{ hcloud_inference_token_type_name }}-other"
+  ignore_errors: true
+  register: result
+- name: Verify update inference token type
+  ansible.builtin.assert:
+    that:
+      - result is failed
+      - result.msg.startswith("The type of an existing Inference Token cannot be changed")
+
+- name: Test update
+  hetzner.hcloud.inference_token:
+    name: "{{ hcloud_inference_token_name }}"
+    cost_cap:
+      net: "2.00"
+    labels:
+      key: changed
+      other: value
+  register: result
+- name: Verify update
+  ansible.builtin.assert:
+    that:
+      - result is changed
+      - result.hcloud_inference_token.cost_cap.net == "2.00"
+      - result.hcloud_inference_token.labels.key == "changed"
+      - result.hcloud_inference_token.labels.other == "value"
+
+- name: Test update idempotency
+  hetzner.hcloud.inference_token:
+    name: "{{ hcloud_inference_token_name }}"
+    cost_cap:
+      net: "2.00"
+    labels:
+      key: changed
+      other: value
+  register: result
+- name: Verify update idempotency
+  ansible.builtin.assert:
+    that:
+      - result is not changed
+
+- name: Test update name
+  hetzner.hcloud.inference_token:
+    id: "{{ result.hcloud_inference_token.id }}"
+    name: "{{ hcloud_inference_token_name }}-changed"
+  register: result
+- name: Verify update name
+  ansible.builtin.assert:
+    that:
+      - result is changed
+      - result.hcloud_inference_token.id == result.hcloud_inference_token.id
+      - result.hcloud_inference_token.name == hcloud_inference_token_name + "-changed"
+
+- name: Test update name back
+  hetzner.hcloud.inference_token:
+    id: "{{ result.hcloud_inference_token.id }}"
+    name: "{{ hcloud_inference_token_name }}"
+  register: result
+- name: Verify update name back
+  ansible.builtin.assert:
+    that:
+      - result is changed
+      - result.hcloud_inference_token.name == hcloud_inference_token_name
+
+- name: Test delete with check mode
+  hetzner.hcloud.inference_token:
+    name: "{{ hcloud_inference_token_name }}"
+    state: absent
+  check_mode: true
+  register: result
+- name: Verify delete with check mode
+  ansible.builtin.assert:
+    that:
+      - result is changed
+
+- name: Test delete
+  hetzner.hcloud.inference_token:
+    name: "{{ hcloud_inference_token_name }}"
+    state: absent
+  register: result
+- name: Verify delete
+  ansible.builtin.assert:
+    that:
+      - result is changed
+      - result.hcloud_inference_token is none
+
+- name: Test delete idempotency
+  hetzner.hcloud.inference_token:
+    name: "{{ hcloud_inference_token_name }}"
+    state: absent
+  register: result
+- name: Verify delete idempotency
+  ansible.builtin.assert:
+    that:
+      - result is not changed

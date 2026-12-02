@@ -1,0 +1,79 @@
+# Copyright: (c) 2026, Hetzner Cloud GmbH <info@hetzner-cloud.de>
+# GNU General Public License v3.0+ (see COPYING or https://www.gnu.org/licenses/gpl-3.0.txt)
+---
+- name: Gather hcloud_inference_model_info
+  hetzner.hcloud.inference_model_info:
+  register: result
+- name: Verify hcloud_inference_model_info
+  ansible.builtin.assert:
+    that:
+      - result.hcloud_inference_model_info | list | count >= 1
+
+- name: Gather hcloud_inference_model_info in check mode
+  hetzner.hcloud.inference_model_info:
+  check_mode: true
+  register: result
+- name: Verify hcloud_inference_model_info in check mode
+  ansible.builtin.assert:
+    that:
+      - result.hcloud_inference_model_info | list | count >= 1
+
+- name: Gather hcloud_inference_model_info with correct id
+  hetzner.hcloud.inference_model_info:
+    id: "{{ hcloud_inference_model_id }}"
+  register: result
+- name: Verify hcloud_inference_model_info with correct id
+  ansible.builtin.assert:
+    that:
+      - result.hcloud_inference_model_info | list | count == 1
+      - result.hcloud_inference_model_info[0].id == hcloud_inference_model_id | int
+      - result.hcloud_inference_model_info[0].name == hcloud_inference_model_name
+      - result.hcloud_inference_model_info[0].description == "GLM 5.3"
+      - result.hcloud_inference_model_info[0].category == "public"
+      - result.hcloud_inference_model_info[0].tasks == ["chat", "code"]
+      - result.hcloud_inference_model_info[0].quantization == "NVFP4"
+      - result.hcloud_inference_model_info[0].parameter_size == "753B"
+      - result.hcloud_inference_model_info[0].context_size == 1048576
+      - result.hcloud_inference_model_info[0].deprecation is none
+      - result.hcloud_inference_model_info[0].prices.unbatched is mapping
+      - result.hcloud_inference_model_info[0].prices.unbatched.input.net is string
+      - result.hcloud_inference_model_info[0].prices.unbatched.input.gross is string
+      - result.hcloud_inference_model_info[0].prices.unbatched.cached.net is string
+      - result.hcloud_inference_model_info[0].prices.unbatched.cached.gross is string
+      - result.hcloud_inference_model_info[0].prices.unbatched.output.net is string
+      - result.hcloud_inference_model_info[0].prices.unbatched.output.gross is string
+      - result.hcloud_inference_model_info[0].prices.unbatched.hours is none
+      - result.hcloud_inference_model_info[0].prices.batched is mapping
+      - result.hcloud_inference_model_info[0].prices.batched.input is none
+      - result.hcloud_inference_model_info[0].prices.batched.cached is none
+      - result.hcloud_inference_model_info[0].prices.batched.output is none
+      - result.hcloud_inference_model_info[0].prices.batched.hours is none
+
+- name: Gather hcloud_inference_model_info with wrong id
+  hetzner.hcloud.inference_model_info:
+    id: "{{ hcloud_inference_model_id }}4321"
+  ignore_errors: true
+  register: result
+- name: Verify hcloud_inference_model_info with wrong id
+  ansible.builtin.assert:
+    that:
+      - result is failed
+
+- name: Gather hcloud_inference_model_info with correct name
+  hetzner.hcloud.inference_model_info:
+    name: "{{ hcloud_inference_model_name }}"
+  register: result
+- name: Verify hcloud_inference_model_info with correct name
+  ansible.builtin.assert:
+    that:
+      - result.hcloud_inference_model_info | list | count == 1
+      - result.hcloud_inference_model_info[0].id == hcloud_inference_model_id | int
+
+- name: Gather hcloud_inference_model_info with wrong name
+  hetzner.hcloud.inference_model_info:
+    name: "{{ hcloud_inference_model_name }}-invalid"
+  register: result
+- name: Verify hcloud_inference_model_info with wrong name
+  ansible.builtin.assert:
+    that:
+      - result.hcloud_inference_model_info | list | count == 0
