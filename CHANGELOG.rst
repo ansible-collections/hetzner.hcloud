@@ -4,6 +4,39 @@ Hetzner Cloud Ansible Collection Release Notes
 
 .. contents:: Topics
 
+v7.3.0
+======
+
+Release Summary
+---------------
+
+The new `Hetzner Inference management
+API <https://docs.hetzner.cloud/reference/hetzner#tag/inference-tokens>`__
+is now generally available. It provides endpoints for creating and
+managing Inference Tokens and listing available models.
+
+To use the Hetzner Inference API itself, you must use
+``inference.hetzner.com`` as explained in the article `Getting started
+with the Inference
+API <https://docs.hetzner.com/ai/inference-api/getting-started/quickstart/#step-2-store-the-inference-token>`__.
+
+Support for the Inference management API in hetzner.hcloud Ansible
+collection is released as experimental, see the `experimental tracking
+issue <https://github.com/ansible-collections/hetzner.hcloud/issues/903>`__
+for details.
+
+More information can be found in the
+`changelog <https://docs.hetzner.cloud/changelog#2026-12-01-inference-api>`__.
+
+Minor Changes
+-------------
+
+- inference_model_info - New module to fetch Inference Models details.
+- inference_token - New module to manage Inference Tokens in Hetzner.
+- inference_token_info  - New module to fetch Inference Tokens details.
+- inference_token_type_info - New module to fetch Inference Token Types details.
+- load_balancer_info - Add `targets[].health_status[].detail` and `targets[].health_status[].http_status_code` to the returned Load Balancer target health status.
+
 v7.2.0
 ======
 

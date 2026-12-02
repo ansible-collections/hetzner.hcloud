@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.3.0](https://github.com/ansible-collections/hetzner.hcloud/compare/7.2.0...7.3.0) (2026-12-02)
+
+
+### Features
+
+* add experimental support for the Inference API ([#905](https://github.com/ansible-collections/hetzner.hcloud/issues/905)) ([877dc4f](https://github.com/ansible-collections/hetzner.hcloud/commit/877dc4fe4dd55c85058a60c841c66219a1a9b1b0))
+* **load_balancer:** add health check diagnostic details ([#887](https://github.com/ansible-collections/hetzner.hcloud/issues/887)) ([0fed33a](https://github.com/ansible-collections/hetzner.hcloud/commit/0fed33a980b5ea8dfaf03f465c11cd6e73b65eeb))
+
 ## [7.2.0](https://github.com/ansible-collections/hetzner.hcloud/compare/7.1.0...7.2.0) (2026-10-05)
 
 
