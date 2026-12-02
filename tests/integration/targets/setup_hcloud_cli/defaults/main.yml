@@ -1,0 +1,2 @@
+---
+hcloud_version: v1.37.0 # renovate: datasource=github-releases depName=hetznercloud/cli
