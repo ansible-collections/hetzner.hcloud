@@ -6,7 +6,7 @@
 
 - name: Download hcloud cli from Github releases
   ansible.builtin.unarchive:
-    src: https://github.com/hetznercloud/cli/releases/download/v1.37.0/hcloud-linux-amd64.tar.gz
+    src: https://github.com/hetznercloud/cli/releases/download/{{ hcloud_version }}/hcloud-linux-amd64.tar.gz
     dest: "{{ _tmp_hcloud_cli.path }}"
     remote_src: true
     extra_opts: [hcloud]
