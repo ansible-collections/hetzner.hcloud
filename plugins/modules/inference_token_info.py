@@ -39,6 +39,7 @@ options:
         description:
             - ID or name of the Inference Token Type to filter the Inference Tokens to get.
         type: str
+        aliases: [type]
 
 extends_documentation_fragment:
   - hetzner.hcloud.hcloud
