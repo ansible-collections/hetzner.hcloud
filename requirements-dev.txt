@@ -5,7 +5,7 @@ netaddr
 cryptography
 
 # Development requirements
-antsibull-docs>=2.29,<2.30
+antsibull-docs>=2.30,<2.31
 pylint
 pytest
 pytest-xdist
