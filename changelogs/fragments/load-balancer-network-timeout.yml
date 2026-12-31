@@ -1,0 +1,3 @@
+bugfixes:
+  - load_balancer_network - Wait up to 5 minutes for attach and detach network actions.
+  
