@@ -154,7 +154,8 @@ class AnsibleHCloudLoadBalancerNetwork(AnsibleHCloud):
         if not self.module.check_mode:
             try:
                 action = self.hcloud_load_balancer.attach_to_network(**params)
-                action.wait_until_finished()
+                # Attaching a Load Balancer to a network can take more than the default ~2 minutes.
+                action.wait_until_finished(max_retries=62)  # 62 retries >= 302 seconds
 
                 # Workaround to handle flakiness from the API
                 self._wait_for_attachment(True)
@@ -167,7 +168,8 @@ class AnsibleHCloudLoadBalancerNetwork(AnsibleHCloud):
         if not self.module.check_mode:
             try:
                 action = self.hcloud_load_balancer.detach_from_network(self.hcloud_load_balancer_network.network)
-                action.wait_until_finished()
+                # Detaching a Load Balancer from a network can take more than the default ~2 minutes.
+                action.wait_until_finished(max_retries=62)  # 62 retries >= 302 seconds
 
                 # Workaround to handle flakiness from the API
                 self._wait_for_attachment(False)
